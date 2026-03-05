@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রাষ্ট্রবিজ্ঞান অধ্যায় সমূহ - SEMESTER III | SUBHA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* রাষ্ট্রবিজ্ঞানের জন্য ইউনিক ব্যাকগ্রাউন্ড - সংসদের রঙ, লাল ও সোনালি */
+            background: linear-gradient(145deg, #800000 0%, #9B1C1C 20%, #B22222 40%, #C04040 60%, #8B0000 80%, #660000 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', 'Arial Unicode MS', Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* রাষ্ট্রবিজ্ঞানের জন্য ইউনিক প্যাটার্ন - সংসদ ভবন, আইনের বই, জাতীয় প্রতীক */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" opacity="0.1"><path d="M80 100 L220 100 L220 200 L80 200 Z" stroke="%23DAA520" fill="none" stroke-width="2"/><circle cx="150" cy="150" r="30" stroke="%23DAA520" fill="none" stroke-width="2"/><path d="M150 80 L150 220 M80 150 L220 150" stroke="%23DAA520" stroke-width="1.5" opacity="0.5"/><path d="M110 110 Q140 90 170 110 Q200 130 180 170 Q160 210 120 190 Q80 170 100 130 Q110 110 110 110" stroke="%23F0E68C" fill="none" stroke-width="1"/><text x="60" y="60" font-size="24" fill="%23DAA520" opacity="0.4">⚖️</text><text x="200" y="240" font-size="24" fill="%23DAA520" opacity="0.4">🏛️</text><text x="220" y="80" font-size="20" fill="%23F0E68C" opacity="0.4">📜</text></svg>');
+            background-repeat: repeat;
+            background-size: 280px 280px;
+            animation: floatingParliament 120s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes floatingParliament {
+            from { background-position: 0 0; }
+            to { background-position: 500px 500px; }
+        }
+
+        /* দ্বিতীয় লেয়ার - ভারতের জাতীয় প্রতীক ও আইনের ধারা */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" opacity="0.08"><path d="M100 50 L100 150 M50 100 L150 100" stroke="%23DAA520" stroke-width="1"/><circle cx="100" cy="100" r="40" stroke="%23F0E68C" fill="none" stroke-width="1.5"/><text x="85" y="110" font-size="20" fill="%23DAA520">🇮🇳</text><path d="M30 30 Q80 40 100 30 Q120 20 140 40 Q160 60 150 100 Q140 140 100 160 Q60 180 40 150 Q20 120 30 80 Q40 40 30 30" stroke="%23F0E68C" fill="none" stroke-width="1"/></svg>');
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            animation: floatingAshoka 110s linear infinite reverse;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes floatingAshoka {
+            from { background-position: 0 0; }
+            to { background-position: 350px 300px; }
+        }
+
+        /* ওনার বার - রাষ্ট্রবিজ্ঞান থিমে গ্লাসি ইফেক্ট */
+        .owner-bar {
+            background: rgba(128, 0, 0, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            width: 100%;
+            text-align: center;
+            padding: 12px 0;
+            font-weight: bold;
+            color: #F0E68C;
+            border-bottom: 2px solid rgba(218, 165, 32, 0.7);
+            letter-spacing: 2px;
+            font-size: 1.2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+            font-family: 'Segoe UI', 'Arial Unicode MS', sans-serif;
+        }
+
+        .header {
+            margin-top: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.7);
+            background: linear-gradient(45deg, #F0E68C, #DAA520, #E6B800, #FFD700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .semester-badge {
+            background: linear-gradient(135deg, rgba(155, 28, 28, 0.7), rgba(102, 0, 0, 0.8));
+            backdrop-filter: blur(8px);
+            padding: 10px 25px;
+            border-radius: 50px;
+            color: #F0E68C;
+            font-weight: bold;
+            margin: 15px 0 25px 0;
+            border: 2px solid rgba(218, 165, 32, 0.7);
+            font-size: 1.4rem;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            position: relative;
+            z-index: 10;
+        }
+
+        .unit-title {
+            color: #F0E68C;
+            font-size: 2rem;
+            margin: 30px 0 15px 0;
+            text-align: left;
+            width: 100%;
+            max-width: 600px;
+            padding-left: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            border-left: 8px solid #DAA520;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .sub-unit-title {
+            color: #FFD700;
+            font-size: 1.5rem;
+            margin: 20px 0 10px 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.6);
+        }
+
+        .list {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* রাষ্ট্রবিজ্ঞান থিমে ব্লার বাটন */
+        .btn {
+            background: rgba(102, 0, 0, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 2px solid rgba(218, 165, 32, 0.7);
+            color: #F5DEB3;
+            padding: 18px 25px;
+            width: 100%;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(218, 165, 32, 0.4), transparent);
+            transition: 0.6s;
+            z-index: 1;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            background: rgba(128, 0, 0, 0.8);
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+            border-color: #FFD700;
+        }
+
+        .btn-icon {
+            font-size: 2.5rem;
+            min-width: 60px;
+            text-align: center;
+            filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.7));
+            transition: 0.3s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn:hover .btn-icon {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        .btn-content {
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #F5DEB3;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+
+        .btn-subtitle {
+            font-size: 0.95rem;
+            color: #DAA520;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        .btn-arrow {
+            font-size: 1.8rem;
+            color: #DAA520;
+            opacity: 0.8;
+            transition: 0.3s;
+            position: relative;
+            z-index: 2;
+            margin-left: 5px;
+        }
+
+        .btn:hover .btn-arrow {
+            opacity: 1;
+            transform: translateX(8px);
+            color: #FFD700;
+        }
+
+        /* রাষ্ট্রবিজ্ঞান থিমের ফ্লোটিং এলিমেন্টস - রাষ্ট্রীয় প্রতীক */
+        .floating-element {
+            position: fixed;
+            font-size: 2.5rem;
+            opacity: 0.15;
+            z-index: 1;
+            pointer-events: none;
+            animation: floatPolitical 18s ease-in-out infinite;
+        }
+
+        @keyframes floatPolitical {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(8deg); }
+        }
+
+        .element-1 { top: 15%; left: 3%; animation-delay: 0s; }  /* সংসদ */
+        .element-2 { top: 25%; right: 5%; animation-delay: 3s; } /* জাতীয় পতাকা */
+        .element-3 { bottom: 20%; left: 5%; animation-delay: 5s; } /* আইন */
+        .element-4 { bottom: 30%; right: 3%; animation-delay: 2s; } /* নির্বাচন */
+
+        .footer-note {
+            color: #F0E68C;
+            font-size: 1rem;
+            margin-top: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            background: rgba(102, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            padding: 10px 35px;
+            border-radius: 50px;
+            border: 2px solid rgba(218, 165, 32, 0.6);
+            position: relative;
+            z-index: 10;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- রাষ্ট্রবিজ্ঞান থিমের ফ্লোটিং এলিমেন্টস -->
+    <div class="floating-element element-1">🏛️</div> <!-- সংসদ -->
+    <div class="floating-element element-2">🇮🇳</div> <!-- ভারতের পতাকা -->
+    <div class="floating-element element-3">⚖️</div> <!-- আইন/ন্যায় -->
+    <div class="floating-element element-4">🗳️</div> <!-- নির্বাচন -->
+
+    <div class="owner-bar">
+        Owner - Subha Maji
+    </div>
+
+    <div class="header">
+        <h1>📚 রাষ্ট্রবিজ্ঞান অধ্যায় সমূহ</h1>
+    </div>
+
+    <div class="semester-badge">🎓 SEMESTER - III</div>
+
+    <!-- Unit 1 -->
+    <div class="unit-title">🌐 Unit-1: আন্তর্জাতিক সম্পর্ক</div>
+    <div class="list">
+        <a href="#" class="btn">
+            <span class="btn-icon">🌍</span>
+            <span class="btn-content">
+                <span class="btn-title">আন্তর্জাতিক সম্পর্ক: মৌলিক ধারণা এবং রাজনৈতিক নীতি</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+    </div>
+
+    <!-- Unit 2 -->
+    <div class="unit-title">🏛️ Unit-2: শাসনতান্ত্রিক সংস্থাসমূহ</div>
+    <div class="list">
+        <a href="#" class="btn">
+            <span class="btn-icon">📋</span>
+            <span class="btn-content">
+                <span class="btn-title">শাসনতান্ত্রিক সংস্থাসমূহ</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+    </div>
+
+    <!-- Unit 3 -->
+    <div class="unit-title">🔄 Unit-3: বিশ্বায়ন</div>
+    <div class="list">
+        <a href="#" class="btn">
+            <span class="btn-icon">🌐</span>
+            <span class="btn-content">
+                <span class="btn-title">বিশ্বায়ন</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+    </div>
+
+    <!-- ভারত সরকার এবং সমসাময়িক রাজনীতি -->
+    <div class="unit-title">🇮🇳 ভারত সরকার এবং সমসাময়িক রাজনীতি</div>
+    
+    <!-- Unit 4.1 -->
+    <div class="sub-unit-title">⚙️ Unit-4.1: ভারত সরকারের বিভাগসমূহ: শাসন বিভাগ</div>
+    <div class="list">
+        <a href="#" class="btn">
+            <span class="btn-icon">👥</span>
+            <span class="btn-content">
+                <span class="btn-title">ভারতের শাসন বিভাগ</span>
+                <span class="btn-subtitle">নির্বাহী বিভাগ, রাষ্ট্রপতি, প্রধানমন্ত্রী, মন্ত্রিসভা</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+    </div>
+
+    <!-- Unit 4.2 -->
+    <div class="sub-unit-title">📜 Unit-4.2: ভারত সরকারের বিভাগসমূহ: আইনসভা</div>
+    <div class="list">
+        <a href="#" class="btn">
+            <span class="btn-icon">📚</span>
+            <span class="btn-content">
+                <span class="btn-title">ভারতের আইনসভা</span>
+                <span class="btn-subtitle">সংসদ, লোকসভা, রাজ্যসভা, আইন প্রণয়ন প্রক্রিয়া</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+    </div>
+
+    <!-- Unit 4.3 -->
+    <div class="sub-unit-title">⚖️ Unit-4.3: ভারত সরকারের বিভাগসমূহ: বিচার বিভাগ</div>
+    <div class="list">
+        <a href="#" class="btn">
+            <span class="btn-icon">⚖️</span>
+            <span class="btn-content">
+                <span class="btn-title">ভারতের বিচার বিভাগ</span>
+                <span class="btn-subtitle">সুপ্রিম কোর্ট, হাইকোর্ট, অধস্তন আদালত, বিচার ব্যবস্থা</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+    </div>
+
+    <!-- Unit 5 -->
+    <div class="sub-unit-title">🗣️ Unit-5: ভারতে সমকালীন নাগরিক সমাজের আন্দোলন</div>
+    <div class="list">
+        <a href="#" class="btn">
+            <span class="btn-icon">✊</span>
+            <span class="btn-content">
+                <span class="btn-title">ভারতে সমকালীন নাগরিক সমাজের আন্দোলন</span>
+                <span class="btn-subtitle">সামাজিক আন্দোলন, অধিকার আন্দোলন, প্রতিবাদ</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+    </div>
+
+    <!-- Unit 6 -->
+    <div class="sub-unit-title">🏘️ Unit-6: সংবিধান সংশোধন এবং স্থানীয় স্বায়ত্তশাসনব্যবস্থা</div>
+    <div class="list">
+        <a href="#" class="btn">
+            <span class="btn-icon">📝</span>
+            <span class="btn-content">
+                <span class="btn-title">সংবিধান সংশোধন
+                 এবং স্থানীয় স্বায়ত্তশাসনব্যাবস্থা</span>
+                <span class="btn-subtitle">সংশোধনী প্রক্রিয়া, গুরুত্বপূর্ণ সংশোধনী পঞ্চায়েত, পৌরসভা, ৭৩তম ও ৭৪তম সংশোধনী</span>
+            </span>
+            <span class="btn-arrow">→</span>
+        </a>
+
+
+    </div>
+
+    <div class="footer-note">
+        শুভ মাজি আপনাদের জন্য এটি তৈরি করেছেন
+    </div>
+
+</body>
+</html>
